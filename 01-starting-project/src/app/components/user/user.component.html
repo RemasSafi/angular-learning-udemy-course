@@ -1,0 +1,6 @@
+<div>
+  <button  (click)="onClickUser()" [class.active]="isUserActive">
+    <img [src]="'/assets/users/' + user().avatar" alt="User Image" />
+    <span>{{ user().name }}</span>
+  </button>
+</div>

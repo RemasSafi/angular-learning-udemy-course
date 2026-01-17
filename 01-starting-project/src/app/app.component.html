@@ -1,0 +1,19 @@
+<app-header></app-header>
+<main>
+  <ul id="users">
+    @for (user of users; track user.id) {
+      <li>
+        <app-user
+          [user]="user"
+          (onUserClicked)="onUserClicked($event)"
+          [selectedUserId]="selectedUser()?.id ?? null"
+        />
+      </li>
+    }
+  </ul>
+  @if (selectedUser() && selectedUser() != null) {
+    <app-tasks [user]="selectedUser()!"></app-tasks>
+  } @else {
+    <h2 id="fallback">Select User to show their tasks</h2>
+  }
+</main>
